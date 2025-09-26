@@ -1,0 +1,26 @@
+---
+- name: RHEL service failure remediation via Alertmanager
+  hosts: localhost
+  sources:
+    - redhat.eda.alertmanager:
+        host: 0.0.0.0
+        port: 5001
+  rules:
+    - name: Restart service on RHEL when Alertmanager signals service failure
+      condition: >-
+        event.alert.labels.alertname is defined and
+        event.alert.labels.alertname in ["ServiceDown", "ServiceFailure"]
+      action:
+        run_job_template:
+          name: "RHEL Service Failure Response"
+          # organization: "Default"  # uncomment/set if needed
+          job_args:
+            limit: "{{ event.alert.labels.instance | default('') }}"
+            extra_vars:
+              service_name: "{{ event.alert.labels.service | default(event.alert.labels.job) }}"
+              incident_short_description: >-
+                {{ event.alert.annotations.summary | default('Service failure detected by Alertmanager') }}
+              incident_description: >-
+                {{ event.alert.annotations.description | default('Failure detected') }}
+              restart_url: "{{ event.alert.generatorURL | default('') }}"
+

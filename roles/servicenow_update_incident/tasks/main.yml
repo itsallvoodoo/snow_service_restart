@@ -1,0 +1,16 @@
+---
+- name: Update ServiceNow incident with remediation details
+  servicenow.itsm.incident:
+    instance: "{{ sn_instance }}"
+    username: "{{ sn_username }}"
+    password: "{{ sn_password }}"
+    number: "{{ sn_incident_number | default(omit) }}"
+    sys_id: "{{ sn_incident_sys_id | default(omit) }}"
+    state: present
+    work_notes: >-
+      Service {{ service_name }} restarted at {{ service_restart_time }}.
+      {{ (restart_url | length > 0) | ternary('URL: ' ~ restart_url, '') }}
+      Logs:\n{{ service_journal_tail }}
+    incident_state: "{{ incident_state }}"
+  when: sn_incident_sys_id is defined or sn_incident_number is defined
+

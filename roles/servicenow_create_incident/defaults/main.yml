@@ -1,0 +1,9 @@
+---
+sn_instance: "{{ lookup('env', 'SN_INSTANCE') }}"
+sn_username: "{{ lookup('env', 'SN_USERNAME') }}"
+sn_password: "{{ lookup('env', 'SN_PASSWORD') }}"
+sn_table: incident
+sn_caller: "{{ lookup('env', 'SN_CALLER') | default('ansible_automation', true) }}"
+incident_short_description: ""
+incident_description: ""
+

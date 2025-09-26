@@ -1,0 +1,14 @@
+---
+- name: Respond to RHEL service failure
+  hosts: all
+  gather_facts: false
+  vars:
+    service_name: ""
+    incident_short_description: ""
+    incident_description: ""
+    restart_url: ""
+  roles:
+    - role: servicenow_create_incident
+    - role: service_remediate
+    - role: servicenow_update_incident
+

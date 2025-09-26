@@ -1,0 +1,7 @@
+---
+sn_instance: "{{ lookup('env', 'SN_INSTANCE') }}"
+sn_username: "{{ lookup('env', 'SN_USERNAME') }}"
+sn_password: "{{ lookup('env', 'SN_PASSWORD') }}"
+incident_state: "In Progress"
+restart_url: ""
+

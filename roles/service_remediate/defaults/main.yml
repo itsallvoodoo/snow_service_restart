@@ -1,0 +1,5 @@
+---
+service_name: ""
+restart_timeout_seconds: 60
+journal_lines: 200
+
